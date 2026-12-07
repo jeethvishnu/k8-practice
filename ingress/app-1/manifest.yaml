@@ -60,6 +60,6 @@ spec:
         pathType: Prefix
         backend:
           service:
-            name: app1    # must match the annotation suffix
+            name: app1-service    # must match the annotation suffix
             port:
               name: use-annotation
