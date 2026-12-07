@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2
+  labels:
+    app: nginx-2
+spec:
+  selector:
+    matchLabels:
+      purpose: app2
+  template:
+    metadata:
+      labels:
+        purpose: app2
+    spec:
+      containers:
+      - name: app2
+        image: jeeth22/app2:v1
+        ports:
+        - containerPort: 80
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app2-service
+spec:
+  selector:
+    purpose: app2
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+# ---
+# apiVersion: networking.k8s.io/v1
+# kind: Ingress
+# metadata:
+#   name: app2
+#   annotations:
+#     alb.ingress.kubernetes.io/scheme: internet-facing
+#     alb.ingress.kubernetes.io/target-type: ip
+#     alb.ingress.kubernetes.io/tags: Environment=dev,Team=test
+#     alb.ingress.kubernetes.io/group.name: vjeeth
+#     alb.ingress.kubernetes.io/actions.app2: |
+#       {
+#         "type": "forward",
+#         "forwardConfig": {
+#           "targetGroups": [
+#             {"serviceName": "app1-service", "servicePort": 80, "weight": 50},
+#             {"serviceName": "app2-service", "servicePort": 80, "weight": 50}
+#           ]
+#         }
+#       }
+# spec:
+#   ingressClassName: alb
+#   rules:
+#   - http:                      # no host, so no domain needed
+#       paths:
+#       - path: /
+#         pathType: Prefix
+#         backend:
+#           service:
+#             name: app2-service    # must match the annotation suffix
+#             port:
+#               name: use-annotation
