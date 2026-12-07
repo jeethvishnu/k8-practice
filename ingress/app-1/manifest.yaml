@@ -41,7 +41,7 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/tags: Environment=dev,Team=test
     alb.ingress.kubernetes.io/group.name: vjeeth
-    alb.ingress.kubernetes.io/actions.app1: |
+    alb.ingress.kubernetes.io/actions.app1-service: |
       {
         "type": "forward",
         "forwardConfig": {
